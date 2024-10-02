@@ -65,7 +65,7 @@ public class CustomerService {
         }
         if (customerUpdateRequest.email() != null && !customerUpdateRequest.email().equals(customer.getEmail())) {
             if (customerDAO.existsCustomerByEmail(customerUpdateRequest.email())){
-                throw new DuplicateResourceException("customer with email [%s] already exists".formatted(customerUpdateRequest.email()));
+                throw new DuplicateResourceException("email already taken");
             }
             customer.setEmail(customerUpdateRequest.email());
             changed = true;
