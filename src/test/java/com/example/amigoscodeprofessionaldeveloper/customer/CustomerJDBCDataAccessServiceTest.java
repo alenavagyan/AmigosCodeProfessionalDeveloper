@@ -196,9 +196,9 @@ class CustomerJDBCDataAccessServiceTest extends AbstractTestcontainers {
         Customer updatedCustomer = new Customer();
         updatedCustomer.setId(existingId);
         updatedCustomer.setName(newName);
-        customer.setEmail(updatedEmail);
+        updatedCustomer.setEmail(updatedEmail);
 
-        underTest.updateCustomer(customer);
+        underTest.updateCustomer(updatedCustomer);
 
         //Then
         Optional<Customer> actualCustomer = underTest.selectCustomerById(existingId);
