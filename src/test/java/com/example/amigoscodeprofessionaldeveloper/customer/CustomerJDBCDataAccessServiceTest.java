@@ -174,10 +174,10 @@ class CustomerJDBCDataAccessServiceTest extends AbstractTestcontainers {
     @Test
     void updateCustomer() {
         //Given
-        String email = faker.internet().safeEmailAddress() + "_" + UUID.randomUUID();
-        String updatedEmail = faker.internet().safeEmailAddress() + "_" + UUID.randomUUID();
+        String name = faker.name().firstName();
+        String email = name + "@gmail.com";
         Customer customer = new Customer(
-                faker.name().firstName(),
+                name,
                 email,
                 20
         );
@@ -191,21 +191,22 @@ class CustomerJDBCDataAccessServiceTest extends AbstractTestcontainers {
                 .orElseThrow();
 
         var newName = "foo";
+        String newEmail = faker.internet().safeEmailAddress() + "_" + UUID.randomUUID();
 
         //When
         Customer updatedCustomer = new Customer();
         updatedCustomer.setId(existingId);
         updatedCustomer.setName(newName);
-        customer.setEmail(updatedEmail);
+        updatedCustomer.setEmail(newEmail);
 
-        underTest.updateCustomer(customer);
+        underTest.updateCustomer(updatedCustomer);
 
         //Then
         Optional<Customer> actualCustomer = underTest.selectCustomerById(existingId);
 
         assertThat(actualCustomer).isPresent().hasValueSatisfying(c -> {
             assertThat(c.getName()).isEqualTo(newName);
-            assertThat(c.getEmail()).isEqualTo(updatedEmail);
+            assertThat(c.getEmail()).isEqualTo(newEmail);
             assertThat(c.getAge()).isEqualTo(customer.getAge());
         });
     }
