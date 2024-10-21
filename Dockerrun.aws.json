@@ -1,0 +1,27 @@
+{
+  "AWSEBDockerrunVersion": 2,
+  "containerDefinitions": [
+    {
+      "name": "amigoscode-api",
+      "image": "bobstuart1/amigoscode:0.0.1-SNAPSHOT-aws-3",
+      "essential": true,
+      "memory": 512,
+      "portMappings": [
+        {
+          "hostPort": 80,
+          "containerPort": 8080
+        }
+      ],
+      "environment": [
+        {
+          "name": "SPRING_DATASOURCE_URL",
+          "value": "jdbc:postgresql://awseb-e-ijmibbr6xn-stack-awsebrdsdatabase-ry87pmlxdxzt.clwi8u68sz8g.eu-north-1.rds.amazonaws.com:5432/customer"
+        },
+        {
+          "name": "SPRING_FLYWAY_URL",
+          "value": "jdbc:postgresql://awseb-e-ijmibbr6xn-stack-awsebrdsdatabase-ry87pmlxdxzt.clwi8u68sz8g.eu-north-1.rds.amazonaws.com:5432/customer"
+        }
+      ]
+    }
+  ]
+}

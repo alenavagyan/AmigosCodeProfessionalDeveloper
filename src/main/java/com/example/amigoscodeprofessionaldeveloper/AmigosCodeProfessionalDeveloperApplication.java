@@ -45,7 +45,7 @@ public class AmigosCodeProfessionalDeveloperApplication {
             );
 
             List<Customer> customers = List.of(kevin, jamila);
-            customerRepository.saveAll(customers);
+//            customerRepository.saveAll(customers);
         };
     }
 

@@ -114,7 +114,7 @@
                 <artifactId>flyway-maven-plugin</artifactId>
                 <version>10.17.0</version>
                 <configuration>
-                    <url>jdbc:postgresql://localhost:5332/customer</url>
+                    <url>jdbc:postgresql://localhost:5432/customer</url>
                     <locations>classpath:db/migration</locations>
                     <user>admin</user>
                     <password>admin</password>
@@ -218,7 +218,7 @@
                         </platforms>
                     </from>
                     <to>
-                        <image>docker.io/${docker.username}/amigoscode:${project.version}</image>
+                        <image>docker.io/${docker.username}/amigoscode:${project.version}-aws-3</image>
                     </to>
                 </configuration>
             </plugin>

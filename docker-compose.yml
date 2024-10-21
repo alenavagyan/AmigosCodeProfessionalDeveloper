@@ -3,8 +3,8 @@ services:
     container_name: postgres
     image: postgres
     environment:
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: admin
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
       PGDATA: /data/postgres
     volumes:
       - db:/data/postgres
@@ -15,7 +15,7 @@ services:
   AmigosCodeProfessionalDeveloper-api:
       image: bobstuart1/amigoscode:0.0.1-SNAPSHOT
       ports:
-        - "8080:8080"
+        - "8088:8080"
       networks:
         - db
       depends_on:
