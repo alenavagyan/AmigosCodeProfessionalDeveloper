@@ -49,7 +49,7 @@ class CustomerServiceTest {
         //Given
         Long id = 1L;
         Customer customer = new Customer(
-                id, "Biri", "biri@gmail.com", 45
+                id, "Biri", "biri@gmail.com", 45, "MALE"
         );
         when(customerDAO.selectCustomerById(id)).thenReturn(Optional.of(customer));
 
@@ -82,7 +82,7 @@ class CustomerServiceTest {
         when(customerDAO.existsCustomerByEmail(email)).thenReturn(false);
 
         CustomerRegistrationRequest request = new CustomerRegistrationRequest(
-                "Bob", email, 55
+                "Bob", email, 55, "MALE"
         );
 
         //When
@@ -109,7 +109,7 @@ class CustomerServiceTest {
         when(customerDAO.existsCustomerByEmail(email)).thenReturn(true);
 
         CustomerRegistrationRequest request = new CustomerRegistrationRequest(
-                "Bob", email, 55
+                "Bob", email, 55, "MALE"
         );
 
         //When
@@ -126,7 +126,7 @@ class CustomerServiceTest {
         //Given
         Long id = 1L;
         Customer customer = new Customer(
-                id, "Biri", "biri@gmail.com", 45
+                id, "Biri", "biri@gmail.com", 45, "MALE"
         );
         when(customerDAO.selectCustomerById(id)).thenReturn(Optional.of(customer));
 
@@ -157,7 +157,7 @@ class CustomerServiceTest {
         //Given
         Long id = 1L;
         Customer customer = new Customer(
-                id, "Biri", "biri@gmail.com", 45
+                id, "Biri", "biri@gmail.com", 45, "MALE"
         );
         when(customerDAO.selectCustomerById(id)).thenReturn(Optional.of(customer));
 
@@ -165,7 +165,8 @@ class CustomerServiceTest {
         CustomerUpdateRequest request = new CustomerUpdateRequest(
                 "July",
                 newEmail,
-                20
+                20,
+                "MALE"
         );
 
         //This means that email is available to use
@@ -189,12 +190,13 @@ class CustomerServiceTest {
         //Given
         Long id = 1L;
         Customer customer = new Customer(
-                id, "Biri", "biri@gmail.com", 45
+                id, "Biri", "biri@gmail.com", 45, "MALE"
         );
         when(customerDAO.selectCustomerById(id)).thenReturn(Optional.of(customer));
 
         CustomerUpdateRequest request = new CustomerUpdateRequest(
                 "July",
+                null,
                 null,
                 null
         );
@@ -217,13 +219,14 @@ class CustomerServiceTest {
         //Given
         Long id = 1L;
         Customer customer = new Customer(
-                id, "Biri", "biri@gmail.com", 45
+                id, "Biri", "biri@gmail.com", 45, "MALE"
         );
         when(customerDAO.selectCustomerById(id)).thenReturn(Optional.of(customer));
 
         CustomerUpdateRequest request = new CustomerUpdateRequest(
                 null,
                 "judy@email.com",
+                null,
                 null
         );
 
@@ -248,14 +251,15 @@ class CustomerServiceTest {
         //Given
         Long id = 1L;
         Customer customer = new Customer(
-                id, "Biri", "biri@gmail.com", 45
+                id, "Biri", "biri@gmail.com", 45, "MALE"
         );
         when(customerDAO.selectCustomerById(id)).thenReturn(Optional.of(customer));
 
         CustomerUpdateRequest request = new CustomerUpdateRequest(
                 null,
                 null,
-                57
+                57,
+                null
         );
 
         //When
@@ -276,14 +280,15 @@ class CustomerServiceTest {
         //Given
         Long id = 1L;
         Customer customer = new Customer(
-                id, "Biri", "biri@gmail.com", 45
+                id, "Biri", "biri@gmail.com", 45, "MALE"
         );
         when(customerDAO.selectCustomerById(id)).thenReturn(Optional.of(customer));
 
         CustomerUpdateRequest request = new CustomerUpdateRequest(
                 null,
                 "birisim@gmail.com",
-                57
+                57,
+                null
         );
 
         when(customerDAO.existsCustomerByEmail(request.email())).thenReturn(true);
@@ -302,14 +307,15 @@ class CustomerServiceTest {
         //Given
         Long id = 1L;
         Customer customer = new Customer(
-                id, "Biri", "biri@gmail.com", 45
+                id, "Biri", "biri@gmail.com", 45, "MALE"
         );
         when(customerDAO.selectCustomerById(id)).thenReturn(Optional.of(customer));
 
         CustomerUpdateRequest request = new CustomerUpdateRequest(
                 customer.getName(),
                 customer.getEmail(),
-                customer.getAge()
+                customer.getAge(),
+                customer.getGender()
         );
 
         //When

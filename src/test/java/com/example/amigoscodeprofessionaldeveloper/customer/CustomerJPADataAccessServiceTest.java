@@ -56,7 +56,8 @@ class CustomerJPADataAccessServiceTest extends AbstractTestcontainers {
         Customer customer = new Customer(
                 faker.name().firstName(),
                 faker.internet().safeEmailAddress() + "_" + UUID.randomUUID(),
-                20
+                20,
+                "MALE"
         );
 
         //When
@@ -109,7 +110,8 @@ class CustomerJPADataAccessServiceTest extends AbstractTestcontainers {
         Customer customer = new Customer(
                 faker.name().firstName(),
                 faker.internet().safeEmailAddress() + "_" + UUID.randomUUID(),
-                20
+                20,
+                "MALE"
         );
 
         //When

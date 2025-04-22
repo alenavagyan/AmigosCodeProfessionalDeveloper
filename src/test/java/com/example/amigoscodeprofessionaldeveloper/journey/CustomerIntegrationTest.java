@@ -30,8 +30,9 @@ public class CustomerIntegrationTest {
         String name = faker.name().firstName();
         String email = name + "@ggggggmail.com";
         int age = faker.number().numberBetween(0, 100);
+        String gender = "MALE";
 
-        CustomerRegistrationRequest request = new CustomerRegistrationRequest(name, email, age);
+        CustomerRegistrationRequest request = new CustomerRegistrationRequest(name, email, age, gender);
 
         //send a post request
         String uri = "api/v1";
@@ -58,7 +59,7 @@ public class CustomerIntegrationTest {
                 .getResponseBody();
 
         //make sure that customer is present
-        Customer expectedCustomer = new Customer(name, email, age);
+        Customer expectedCustomer = new Customer(name, email, age, gender);
 
         assertThat(allCustomers).usingRecursiveFieldByFieldElementComparatorIgnoringFields("id")
                 .contains(expectedCustomer);
@@ -89,8 +90,9 @@ public class CustomerIntegrationTest {
         String name = faker.name().firstName();
         String email = name + "@ggggggmail.com";
         int age = faker.number().numberBetween(0, 100);
+        String gender = "MALE";
 
-        CustomerRegistrationRequest request = new CustomerRegistrationRequest(name, email, age);
+        CustomerRegistrationRequest request = new CustomerRegistrationRequest(name, email, age, gender);
 
         //send a post request
         String uri = "api/v1";
@@ -148,8 +150,9 @@ public class CustomerIntegrationTest {
         String newName = faker.name().firstName();
         String newEmail = newName + "@ggggggmail.com";
         int age = faker.number().numberBetween(0, 100);
+        String gender = "MALE";
 
-        CustomerRegistrationRequest request = new CustomerRegistrationRequest(name, email, age);
+        CustomerRegistrationRequest request = new CustomerRegistrationRequest(name, email, age, gender);
 
         //send a post request
         String uri = "api/v1";
@@ -183,7 +186,7 @@ public class CustomerIntegrationTest {
                 .orElseThrow();
 
         //update the customer
-        Customer updateRequest = new Customer(newName, newEmail, null);
+        Customer updateRequest = new Customer(newName, newEmail, null, null);
 
         webTestClient.put()
                 .uri(uri + "/customer/{id}", id)
@@ -207,7 +210,7 @@ public class CustomerIntegrationTest {
                 .getResponseBody();
 
 
-        Customer expected = new Customer(id, newName, newEmail, age);
+        Customer expected = new Customer(id, newName, newEmail, age, gender);
         assertThat(actualCustomer).isEqualTo(expected);
 
     }

@@ -14,7 +14,7 @@ public class CustomerService {
     private final CustomerDAO customerDAO;
 
 
-    public CustomerService(@Qualifier("jdbc") CustomerDAO customerDAO) {
+    public CustomerService(@Qualifier("jpa") CustomerDAO customerDAO) {
         this.customerDAO = customerDAO;
     }
 
@@ -38,7 +38,8 @@ public class CustomerService {
         Customer customer = new Customer(
                 customerRegistrationRequest.name(),
                 customerRegistrationRequest.email(),
-                customerRegistrationRequest.age()
+                customerRegistrationRequest.age(),
+                customerRegistrationRequest.gender()
         );
         customerDAO.insertCustomer(
                 customer
@@ -72,6 +73,10 @@ public class CustomerService {
         }
         if (customerUpdateRequest.age() != null && !customerUpdateRequest.age().equals(customer.getAge())) {
             customer.setAge(customerUpdateRequest.age());
+            changed = true;
+        }
+        if (customerUpdateRequest.gender() != null && !customerUpdateRequest.gender().equals(customer.getGender())) {
+            customer.setGender(customerUpdateRequest.gender());
             changed = true;
         }
         if (!changed) {

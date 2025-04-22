@@ -25,13 +25,14 @@ class CustomerRowMapperTest {
         when(rs.getString("name")).thenReturn("John");
         when(rs.getString("email")).thenReturn("john@example.com");
         when(rs.getInt("age")).thenReturn(32);
+        when(rs.getString("gender")).thenReturn("men");
 
         //When
         Customer actual = customerRowMapper.mapRow(rs, 1);
 
         //Then
         Customer expcted = new Customer(
-                1L, "John", "john@example.com", 32
+                1L, "John", "john@example.com", 32, "men"
         );
         assertThat(actual).isEqualTo(expcted);
     }

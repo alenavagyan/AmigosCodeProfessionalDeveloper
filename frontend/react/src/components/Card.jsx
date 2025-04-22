@@ -1,19 +1,35 @@
 'use client'
 
 import {
-    Heading,
+    AlertDialog,
+    AlertDialogBody, AlertDialogContent,
+    AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay,
     Avatar,
-    Box,
+    Box, Button,
     Center,
-    Image,
     Flex,
-    Text,
+    Heading,
+    Image,
     Stack,
-    Button,
-    useColorModeValue, Tag,
+    Tag,
+    Text,
+    useColorModeValue,
+    useDisclosure,
 } from '@chakra-ui/react'
+import React from "react";
 
-export default function CardWithImage({id, name, email, age}) {
+export default function CardWithImage({id, name, email, age, gender}) {
+
+    const { isOpen, onOpen, onClose } = useDisclosure()
+    const cancelRef = React.useRef()
+
+    let customerGender = gender === "MALE" ? 'men' : 'women';
+
+    const randomNumberInRange = (min, max) => {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    };
+
+
     return (
         <Center py={6}>
             <Box
@@ -36,7 +52,7 @@ export default function CardWithImage({id, name, email, age}) {
                     <Avatar
                         size={'xl'}
                         src={
-                            'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&q=80&fm=jpg&crop=faces&fit=crop&h=200&w=200&ixid=eyJhcHBfaWQiOjE3Nzg0fQ'
+                            `https://randomuser.me/api/portraits/${customerGender}/${randomNumberInRange(1, 50) }.jpg`
                         }
                         css={{
                             border: '2px solid white',
@@ -52,6 +68,37 @@ export default function CardWithImage({id, name, email, age}) {
                         </Heading>
                         <Text color={'gray.500'}>{email}</Text>
                         <Text color={'gray.500'}>Age {age}</Text>
+                        <Button colorScheme='red' mt={5} onClick={onOpen}>
+                            Delete Customer
+                        </Button>
+
+                        <AlertDialog
+                            isOpen={isOpen}
+                            leastDestructiveRef={cancelRef}
+                            onClose={onClose}
+                        >
+                            <AlertDialogOverlay>
+                                <AlertDialogContent>
+                                    <AlertDialogHeader fontSize='lg' fontWeight='bold'>
+                                        Delete Customer
+                                    </AlertDialogHeader>
+
+                                    <AlertDialogBody>
+                                        Are you sure? You can't undo this action afterwards.
+                                    </AlertDialogBody>
+
+                                    <AlertDialogFooter>
+                                        <Button ref={cancelRef} onClick={onClose}>
+                                            Cancel
+                                        </Button>
+                                        <Button colorScheme='red' ml={3} onClick={onClose} >
+                                            Delete
+                                        </Button>
+                                        delete
+                                    </AlertDialogFooter>
+                                </AlertDialogContent>
+                            </AlertDialogOverlay>
+                        </AlertDialog>
                     </Stack>
                 </Box>
             </Box>

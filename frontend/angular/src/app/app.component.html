@@ -1,0 +1,7 @@
+<h1>{{clickCount}}</h1>
+<h3>Last created element: {{lastCreatedElement}}</h3>
+
+<app-my-first
+  (childCLicked)="handleChildClick()"
+  (elementCreated)="displayLastElementCreated($event)"
+></app-my-first>

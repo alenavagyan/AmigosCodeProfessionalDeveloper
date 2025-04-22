@@ -15,18 +15,18 @@ public class CustomerListDataAccessService implements CustomerDAO{
         customers = new ArrayList<>();
 
         Customer kevin = new Customer(
-                1L,
                 "Kevin",
                 "kevin@gmail.com",
-                21
+                21,
+                "MALE"
         );
         customers.add(kevin);
 
         Customer jamila = new Customer(
-                2L,
                 "Jamila",
                 "jamila@gmail.com",
-                21
+                21,
+                "FEMALE"
         );
         customers.add(jamila);
     }

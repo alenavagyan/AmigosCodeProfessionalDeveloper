@@ -21,7 +21,7 @@ public class CustomerJDBCDataAccessService implements CustomerDAO {
     @Override
     public List<Customer> selectAllCustomers() {
         var sql = """
-                SELECT id, name, email, age
+                SELECT id, name, email, age, gender
                 FROM customer;
                 """ ;
 
@@ -32,7 +32,7 @@ public class CustomerJDBCDataAccessService implements CustomerDAO {
     @Override
     public Optional<Customer> selectCustomerById(Long id) {
         var sql = """
-                SELECT id, name, email, age
+                SELECT id, name, email, age, gender
                 FROM customer
                 WHERE id = ?
                 """ ;
@@ -45,17 +45,17 @@ public class CustomerJDBCDataAccessService implements CustomerDAO {
     @Override
     public void insertCustomer(Customer customer) {
         var sql = """
-                    INSERT INTO customer (name, email, age)
-                    VALUES (?, ?, ?)
+                    INSERT INTO customer (name, email, age, gender)
+                    VALUES (?, ?, ?, ?)
                     """;
-        int result = jdbcTemplate.update(sql, customer.getName(), customer.getEmail(), customer.getAge());
+        int result = jdbcTemplate.update(sql, customer.getName(), customer.getEmail(), customer.getAge(), customer.getGender());
         System.out.println("jdbcTemplate.update = " + result);
     }
 
     @Override
     public boolean existsCustomerByEmail(String email) {
         var sql = """
-                SELECT id, name, email, age
+                SELECT id, name, email, age, gender
                 FROM customer
                 WHERE email = ?
                 """ ;
@@ -69,7 +69,7 @@ public class CustomerJDBCDataAccessService implements CustomerDAO {
     @Override
     public boolean existsCustomerById(Long id) {
         var sql = """
-                SELECT id, name, email, age
+                SELECT id, name, email, age, gender
                 FROM customer
                 WHERE id = ?
                 """ ;
@@ -83,7 +83,7 @@ public class CustomerJDBCDataAccessService implements CustomerDAO {
     @Override
     public void deleteCustomerById(Long id) {
         var sql = """
-                SELECT id, name, email, age
+                SELECT id, name, email, age, gender
                 FROM customer
                 WHERE id = ?
                 """ ;
@@ -112,6 +112,11 @@ public class CustomerJDBCDataAccessService implements CustomerDAO {
         if (updatedCustomer.getAge() != null) {
             String sql = "UPDATE customer SET age = ? WHERE id = ?";
             int result = jdbcTemplate.update(sql, updatedCustomer.getAge(), updatedCustomer.getId());
+            System.out.println("jdbcTemplate.update = " + result);
+        }
+        if (updatedCustomer.getGender() != null) {
+            String sql = "UPDATE customer SET gender = ? WHERE id = ?";
+            int result = jdbcTemplate.update(sql, updatedCustomer.getGender(), updatedCustomer.getId());
             System.out.println("jdbcTemplate.update = " + result);
         }
     }

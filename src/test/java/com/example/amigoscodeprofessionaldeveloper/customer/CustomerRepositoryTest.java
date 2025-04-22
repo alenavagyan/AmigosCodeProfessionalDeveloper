@@ -36,7 +36,8 @@ class CustomerRepositoryTest extends AbstractTestcontainers {
         Customer customer = new Customer(
                 faker.name().firstName(),
                 email,
-                20
+                20,
+                "MALE"
         );
         underTest.save(customer);
 
@@ -66,7 +67,8 @@ class CustomerRepositoryTest extends AbstractTestcontainers {
         Customer customer = new Customer(
                 faker.name().firstName(),
                 email,
-                20
+                20,
+                "MALE"
         );
         underTest.save(customer);
 

@@ -3,14 +3,12 @@ package com.example.amigoscodeprofessionaldeveloper.customer;
 import com.example.amigoscodeprofessionaldeveloper.AbstractTestcontainers;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
 
 class CustomerJDBCDataAccessServiceTest extends AbstractTestcontainers {
 
@@ -31,7 +29,8 @@ class CustomerJDBCDataAccessServiceTest extends AbstractTestcontainers {
         Customer customer = new Customer(
                 faker.name().firstName(),
                 faker.internet().safeEmailAddress() + "_" + UUID.randomUUID(),
-                20
+                20,
+                "MALE"
         );
         underTest.insertCustomer(customer);
 
@@ -49,7 +48,8 @@ class CustomerJDBCDataAccessServiceTest extends AbstractTestcontainers {
         Customer customer = new Customer(
                 faker.name().firstName(),
                 email,
-                20
+                20,
+                "MALE"
         );
         underTest.insertCustomer(customer);
 
@@ -71,6 +71,7 @@ class CustomerJDBCDataAccessServiceTest extends AbstractTestcontainers {
             assertThat(c.getName()).isEqualTo(customer.getName());
             assertThat(c.getEmail()).isEqualTo(customer.getEmail());
             assertThat(c.getAge()).isEqualTo(customer.getAge());
+            assertThat(c.getGender()).isEqualTo(customer.getGender());
         });
     }
 
@@ -90,7 +91,8 @@ class CustomerJDBCDataAccessServiceTest extends AbstractTestcontainers {
         Customer customer = new Customer(
                 faker.name().firstName(),
                 faker.internet().safeEmailAddress() + "_" + UUID.randomUUID(),
-                20
+                20,
+                "MALE"
         );
         underTest.insertCustomer(customer);
     }
@@ -102,7 +104,8 @@ class CustomerJDBCDataAccessServiceTest extends AbstractTestcontainers {
         Customer customer = new Customer(
                 faker.name().firstName(),
                 email,
-                20
+                20,
+                "MALE"
         );
         underTest.insertCustomer(customer);
 
@@ -127,7 +130,8 @@ class CustomerJDBCDataAccessServiceTest extends AbstractTestcontainers {
         Customer customer = new Customer(
                 faker.name().firstName(),
                 email,
-                20
+                20,
+                "MALE"
         );
         underTest.insertCustomer(customer);
 
@@ -152,7 +156,8 @@ class CustomerJDBCDataAccessServiceTest extends AbstractTestcontainers {
         Customer customer = new Customer(
                 faker.name().firstName(),
                 email,
-                20
+                20,
+                "MALE"
         );
         underTest.insertCustomer(customer);
 
@@ -179,7 +184,8 @@ class CustomerJDBCDataAccessServiceTest extends AbstractTestcontainers {
         Customer customer = new Customer(
                 faker.name().firstName(),
                 email,
-                20
+                20,
+                "MALE"
         );
         underTest.insertCustomer(customer);
 
